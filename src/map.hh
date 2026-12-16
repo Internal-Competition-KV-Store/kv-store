@@ -26,6 +26,8 @@ class KV_Store {
 
         /**
          * Gets the value in the map.
+         * WARNING: This uses the 'subscript operator', so if a key doesn't exist, it will silently insert one.
+         * Use the contains method before to make sure the value is there!
          * @param {KVStoreType} key - Takes in a key to fetch the value. Can be either string or integer.
          * @returns {KVStoreType} The value itself.
          */
@@ -46,7 +48,7 @@ class KV_Store {
         bool contains(KVStoreType key);
 
         /**
-         * Returns a string representation of the key or value. TODO: Should overload '<<'.
+         * Returns a string representation of the key or value. TODO: Should overload '<<'. Internal use only.
          * @param {KVStoreType} val - What to convert to string.
          * @returns {string} The string representation
          */
